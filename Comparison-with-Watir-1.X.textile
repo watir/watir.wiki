@@ -1,0 +1,39 @@
+* 0-indexed instead of 1-indexed (for collections and finding by :index)
+* @Container#contains_text()@ removed (use @#text.include?@ or @#text =~@)
+* All HTML tags supported (from the HTML5 spec)
+* Removed support for finding elements by a single argument (default 'how')  
+* Hash locators and multiple locators supported for all elements
+* Removed support for finding checkbox/radio with a third argument for the 'value' attr 
+** Use @checkbox(:class => "foo", :value => "bar")@
+* Removed ability to manipulate value of <input type="hidden"> elements.
+* Removed TextField#verify_contains
+* @element_by_xpath()@ always returns a Watir element (up for discussion)
+* @elements_by_xpath()@ returns an empty array (instead of nil) if no elements are found
+* Some IE-specific methods removed:
+** @Browser#document@
+** @Browser.{speed,speed=}@
+** @Browser.{attach_timeout,attach_timeout=}@
+** @Browser.visible@
+** @Browser.each@
+** @Browser#{visible,visible=}@
+** @Browser#wait@
+** @Browser#bring_to_front@
+
+* Camel cased methods removed:
+** @Container#checkBox@
+** @Image#hasLoaded?@
+** @Image#fileSize@
+** @Image#fileCreatedDate@
+** @{Radio,Checkbox}#isSet?@
+** @{Radio,Checkbox}#getState@
+** @SelectList#getSelectedItems@
+** @SelectList#getAllContents@
+** @SelectList#clearSelection@
+** @TextField#requires_typing@
+** @TextField#getContents@
+** @Textfield#dragContentsTo@
+
+* "How" arguments need to be Symbols, and underscorized:
+** @browser.meta(:http_equiv, 'foo')@ instead of @browser.meta('http-equiv', 'foo')@
+* WebDriver only supports clicking visible elements.
+* Deprecate @SelectList#type@ #=> "select-one" or "select-multiple". Instead people should use @SelectList#multiple?@ 
