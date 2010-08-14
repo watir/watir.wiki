@@ -1,7 +1,7 @@
 * 0-indexed instead of 1-indexed (for collections and finding by :index)
 * @Container#contains_text()@ removed (use @#text.include?@ or @#text =~@)
 * All HTML tags supported (from the HTML5 spec)
-* No support for attaching to a running browser instance. 
+* "No support for attaching to a running browser instance":http://code.google.com/p/selenium/issues/detail?id=18. 
 * Removed support for finding elements by a single argument (default 'how')  
 * Hash locators and multiple locators supported for all elements
 * Removed support for finding checkbox/radio with a third argument for the 'value' attr 
