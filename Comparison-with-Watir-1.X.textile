@@ -1,4 +1,4 @@
-* 0-indexed instead of 1-indexed (for collections and finding by :index)
+* 0-indexed instead of 1-indexed
 * @Container#contains_text()@ removed (use @#text.include?@ or @#text =~@)
 * All HTML tags supported (from the HTML5 spec)
 * "No support for attaching to a running browser instance":http://code.google.com/p/selenium/issues/detail?id=18. 
@@ -7,7 +7,11 @@
 * Removed support for finding checkbox/radio with a third argument for the 'value' attr 
 ** Use @checkbox(:class => "foo", :value => "bar")@
 * Removed ability to manipulate value of @<input type="hidden">@ elements.
-* Removed TextField#verify_contains
+* TextField methods removed:
+** @TextField#verify_contains@
+** @TextField#drag_contents_to@
+** @TextField#requires_typing@
+** @TextField#abhors_typing@
 * @element_by_xpath()@ always returns a Watir element (up for discussion)
 * @elements_by_xpath()@ returns an empty array (instead of nil) if no elements are found
 * Some IE-specific methods removed:
