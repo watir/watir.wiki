@@ -5,7 +5,7 @@
 * Hash locators and multiple locators supported for all elements
 * Removed support for finding checkbox/radio with a third argument for the 'value' attr 
 ** Use @checkbox(:class => "foo", :value => "bar")@
-* Removed ability to manipulate value of <input type="hidden"> elements.
+* Removed ability to manipulate value of @<input type="hidden">@ elements.
 * Removed TextField#verify_contains
 * @element_by_xpath()@ always returns a Watir element (up for discussion)
 * @elements_by_xpath()@ returns an empty array (instead of nil) if no elements are found
