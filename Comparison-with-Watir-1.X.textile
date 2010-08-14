@@ -20,7 +20,7 @@
 ** @Browser#wait@
 ** @Browser#bring_to_front@
 
-* Camel cased methods removed:
+* Camel cased methods removed (some of these already removed in Watir 1.6):
 ** @Container#checkBox@
 ** @Image#hasLoaded?@
 ** @Image#fileSize@
