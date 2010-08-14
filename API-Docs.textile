@@ -1,0 +1,1 @@
+API docs are available "here":http://jarib.github.com/watir-webdriver/doc/.
