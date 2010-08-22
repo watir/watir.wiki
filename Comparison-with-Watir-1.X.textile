@@ -47,7 +47,7 @@ h2. Deprecated methods
 ** @TextField#requires_typing@
 ** @TextField#getContents@
 ** @Textfield#dragContentsTo@
-* Deprecate @SelectList#type@ #=> "select-one" or "select-multiple". Instead people should use @SelectList#multiple?@
+* Deprecate @SelectList#type #=> "select-one" or "select-multiple"@. Instead people should use @SelectList#multiple?@
 
 h2. Limitations
 
