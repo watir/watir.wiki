@@ -1,23 +1,30 @@
-* 0-indexed instead of 1-indexed
-* @Container#contains_text()@ removed (use @#text.include?@ or @#text =~@)
-* All HTML tags supported (from the HTML5 spec)
-* "No support for attaching to a running browser instance":http://code.google.com/p/selenium/issues/detail?id=18.
-* Removed support for finding elements by a single argument (default 'how')
-* Hash locators and multiple locators supported for all elements
-* Collection methods take locator arguments
+h2. Locating elements
+
+* 0-indexed instead of 1-indexed.
+* All HTML tags supported (from the HTML5 spec).
+* Hash locators and multiple locators supported for all elements.
+* Collection methods can take locator arguments
 ** @browser.divs(:class => "foo") #=> #<Watir::DivCollection>@
 * No argument returns the first element matching the tag
 ** @browser.div #=> the first div on the page@
+* Removed support for finding elements by a single argument (default 'how'), i.e.:
+** @browser.div("some_id")@
 * Removed support for finding checkbox/radio with a third argument for the 'value' attr
 ** Use @checkbox(:class => "foo", :value => "bar")@
-* Removed ability to manipulate value of @<input type="hidden">@ elements.
+* @element_by_xpath()@ always returns a Watir element (no OLE objects)
+* @elements_by_xpath()@ returns an empty array (instead of nil) if no elements are found
+* "How" arguments need to be Symbols, and underscorized:
+** @browser.meta(:http_equiv, 'foo')@ instead of @browser.meta('http-equiv', 'foo')@
+* :url is no longer an alias for :href when locating elements - use the actual attribute names instead.
+
+h2. Deprecated methods
+
+* @Container#contains_text()@ removed (use @#text.include?@ or @#text =~@)
 * TextField methods removed:
 ** @TextField#verify_contains@
 ** @TextField#drag_contents_to@
 ** @TextField#requires_typing@
 ** @TextField#abhors_typing@
-* @element_by_xpath()@ always returns a Watir element (up for discussion)
-* @elements_by_xpath()@ returns an empty array (instead of nil) if no elements are found
 * Some IE-specific methods removed:
 ** @Browser#document@
 ** @Browser.{speed,speed=}@
@@ -27,7 +34,6 @@
 ** @Browser#{visible,visible=}@
 ** @Browser#wait@
 ** @Browser#bring_to_front@
-
 * Camel cased methods removed (some of these already removed in Watir 1.6):
 ** @Container#checkBox@
 ** @Image#hasLoaded?@
@@ -41,8 +47,10 @@
 ** @TextField#requires_typing@
 ** @TextField#getContents@
 ** @Textfield#dragContentsTo@
-
-* "How" arguments need to be Symbols, and underscorized:
-** @browser.meta(:http_equiv, 'foo')@ instead of @browser.meta('http-equiv', 'foo')@
-* WebDriver only supports clicking visible elements.
 * Deprecate @SelectList#type@ #=> "select-one" or "select-multiple". Instead people should use @SelectList#multiple?@
+
+h2. Limitations
+
+* "No support for attaching to a running browser instance":http://code.google.com/p/selenium/issues/detail?id=18.
+* Removed ability to manipulate value of @<input type="hidden">@ elements.
+* WebDriver only supports clicking visible elements.
