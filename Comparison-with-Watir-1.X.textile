@@ -54,3 +54,8 @@ h2. Limitations
 * "No support for attaching to a running browser instance":http://code.google.com/p/selenium/issues/detail?id=18.
 * Removed ability to manipulate value of @<input type="hidden">@ elements.
 * WebDriver only supports clicking visible elements.
+
+h2. Other
+
+* Element equality is the same in Ruby as in the DOM.
+** Element#== and Element#eql?
