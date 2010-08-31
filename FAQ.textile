@@ -28,6 +28,8 @@ Relevant docs:
 * "Watir::Element#wait_while_present":http://jarib.github.com/watir-webdriver/doc/Watir/Element.html#wait_while_present-instance_method
 * "Watir::Element#wait_until_present":http://jarib.github.com/watir-webdriver/doc/Watir/Element.html#wait_until_present-instance_method
 
+ These are not (at the moment) available in Watir 1.6, so be aware if you use both libraries side by side. 
+
 h2. Is watir-webdriver fully compatible with Watir 1.X?
 
 No. We try to be as compatible as possible, but some changes are intentional (and documented in the watir2 branch of "watirspec":http://github.com/jarib/watirspec). 
