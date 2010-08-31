@@ -1,42 +1,3 @@
-h2. Is watir-webdriver fully compatible with Watir 1.X?
-
-No. We try to be as compatible as possible, but some changes are intentional (and documented in the watir2 branch of "watirspec":http://github.com/jarib/watirspec). 
-Here's a list of "the major differences":http://github.com/jarib/watir-webdriver/wiki/Comparison-with-Watir-1.X.
-
-If you believe something should be supported that is currently not, you should:
-
-* Check that it's not mentioned on "the comparison page":http://github.com/jarib/watir-webdriver/wiki/Comparison-with-Watir-1.X
-* Check that there is not an "existing issue":http://github.com/jarib/watir-webdriver/issues opened for the problem.
-* Open a new issue in "the tracker":http://github.com/jarib/watir-webdriver/issues.
-
-h2. Browser#text is slow
-
-WebDriver strives to give you the same text representation of an element across browsers (with varying degree of success), and the code to fetch the visible text of a DOM element is implemented in JS.
-This works great for single elements, but can be slow when fetching the full visible text of a big page.
-
-Among Watir users, the following idiom is common:
-
-<pre><code>
-error_checker = lambda { raise "oops" if browser.text =~ /common error messages/ }
-browser.add_checker(error_checker)
-</code></pre>
-
-Doing this can lead to a significant increase in runtime for a big test suite. It's better to check specific elements when possible:
-
-<pre><code>
-lambda {
-  element = browser.div(:id => "errors")
-  raise "oops" if element.exists? && element.text =~ /common error messages/
-}
-browser.add_checker(error_checker)
-</code></pre>
-
-If this isn't possible, and the overhead of using Browser#text is too big, we have an optional require that will use Nokogiri to extract the text.
-
-<pre><code>require "watir-webdriver/extensions/nokogiri"</code></pre>
-
-Note that the text returned is not limited to visible elements and that the results may vary from browser to browser.
-
 h2. How do I wait for specific conditions / elements to appear?
 
 An optional require adds helpers to wait for specific conditions / elements:
@@ -66,3 +27,43 @@ Relevant docs:
 * "Watir::Element#when_present":http://jarib.github.com/watir-webdriver/doc/Watir/Element.html#when_present-instance_method
 * "Watir::Element#wait_while_present":http://jarib.github.com/watir-webdriver/doc/Watir/Element.html#wait_while_present-instance_method
 * "Watir::Element#wait_until_present":http://jarib.github.com/watir-webdriver/doc/Watir/Element.html#wait_until_present-instance_method
+
+h2. Is watir-webdriver fully compatible with Watir 1.X?
+
+No. We try to be as compatible as possible, but some changes are intentional (and documented in the watir2 branch of "watirspec":http://github.com/jarib/watirspec). 
+Here's a list of "the major differences":http://github.com/jarib/watir-webdriver/wiki/Comparison-with-Watir-1.X.
+
+If you believe something should be supported that is currently not, you should:
+
+* Check that it's not mentioned on "the comparison page":http://github.com/jarib/watir-webdriver/wiki/Comparison-with-Watir-1.X
+* Check that there is not an "existing issue":http://github.com/jarib/watir-webdriver/issues opened for the problem.
+* Open a new issue in "the tracker":http://github.com/jarib/watir-webdriver/issues.
+
+h2. Browser#text is sometimes slow
+
+WebDriver strives to give you the same text representation of an element across browsers (with varying degree of success), and the code to fetch the visible text of a DOM element is implemented in JS.
+This works great for single elements, but can be slow when fetching the full visible text of a big page.
+
+Among Watir users, the following idiom is common:
+
+<pre><code>
+error_checker = lambda { raise "oops" if browser.text =~ /common error messages/ }
+browser.add_checker(error_checker)
+</code></pre>
+
+Doing this can lead to a significant increase in runtime for a big test suite. It's better to check specific elements when possible:
+
+<pre><code>
+lambda {
+  element = browser.div(:id => "errors")
+  raise "oops" if element.exists? && element.text =~ /common error messages/
+}
+browser.add_checker(error_checker)
+</code></pre>
+
+If this isn't possible, and the overhead of using Browser#text is too big, we have an optional require that will use Nokogiri to extract the text.
+
+<pre><code>require "watir-webdriver/extensions/nokogiri"</code></pre>
+
+Note that the text returned is not limited to visible elements and that the results may vary from browser to browser.
+
