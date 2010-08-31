@@ -1,1 +1,3 @@
 * [[http://zeljkofilipin.com/2010/01/12/watir-on-webdriver/]]
+* [[http://watirmelon.com/2010/04/10/watir-selenium-webdriver/]]
+* [[http://xplayer.wordpress.com/2010/02/19/my-first-test-using-webdriver-aka-selenium-2-0/]]

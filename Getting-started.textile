@@ -1,4 +1,4 @@
-<pre>
+<pre><code>
 require "rubygems"
 require "watir-webdriver"
 
@@ -6,4 +6,4 @@ browser = Watir::Browser.new :firefox
 browser.goto "http://google.com"
 browser.text_field(:name, 'q').set "watir-webdriver"
 browser.button(:name, 'btnG').click
-</pre>
+</code></pre>
