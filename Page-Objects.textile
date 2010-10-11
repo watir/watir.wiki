@@ -1,4 +1,4 @@
-Page Objects is a design pattern to model the application under test as objects in your code, allowing you to write browsers tests for maximum maintainability and robustness. You create a Page object for each page of your application, and the object has methods that represent the services available on a given page.
+Page Objects is a design pattern to model the application under test as objects in your code, allowing you to write browsers tests for maximum maintainability and robustness. You create a Page object for each page of your application, and the object has methods that represent the services available on a given page. The Page Object pattern originated in WebDriver, and a great explanation (with examples in Java) can be found [[here|http://code.google.com/p/selenium/wiki/PageObjects]].
 
 You should encapsulate all the implementation details of the system under test (i.e. HTML elements, waiting for the DOM to update etc) in your page objects. Your test code (i.e. RSpec code blocks, Cucumber step definition) should never access the underlying Browser instance, or deal with HTML elements directly.
 
@@ -153,7 +153,5 @@ in your page objects; instead ask them about their state, and assert on the resu
     page.should be_loaded
   end
 ```
-
-The Page Object pattern originated in WebDriver, and a great explanation (with examples in Java) can be found [[here|http://code.google.com/p/selenium/wiki/PageObjects]]. Go read it now. :)
 
 TODO: Links to articles about page objects.
