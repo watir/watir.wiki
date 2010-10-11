@@ -1,1 +1,3 @@
-Welcome to the watir-webdriver wiki!
+Welcome to the watir-webdriver wiki! 
+
+See the Pages link above for a list of pages.
