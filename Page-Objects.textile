@@ -1,10 +1,10 @@
-Page Objects is a design pattern to model the application under test as objects in your code, allowing you to write browsers tests for maximum maintainability and robustness. You create a Page object for each page of your application, and the object has methods that represent the services available on a given page. 
+Page Objects is a design pattern to model the application under test as objects in your code. Page Objects eliminate duplication by building an abstraction that allows you to write browsers tests for maximum maintainability and robustness.
 
 The Page Object pattern originated in WebDriver, and a great explanation (with examples in Java) can be found [[here|http://code.google.com/p/selenium/wiki/PageObjects]].
 
-You should encapsulate all the implementation details of the system under test (i.e. HTML elements, waiting for the DOM to update etc) in your page objects. Your test code (i.e. RSpec code blocks, Cucumber step definitions) should never access the underlying Browser instance or deal with HTML elements directly. 
+You create a Page object for each page of your application, and the object has methods that represent the services available on a given page. You should encapsulate all the implementation details of the system under test (i.e. HTML elements, waiting for the DOM to update etc) in these objects. Your test code (i.e. RSpec code blocks, Cucumber step definitions) should never access the underlying Browser instance or deal with HTML elements directly. 
 
-In essence, you should have the mindset that your test code should not need to change if your web app was rewritten as a desktop app - you would simply need another implementation of the page object layer (although strictly speaking, a set of pages isn't necessarily a good way to model a desktop application).
+In essence, you should have the mindset that your test code should not need to change if your web app was rewritten as a desktop app - you would simply need another implementation of the page object layer. Although strictly speaking a set of pages isn't necessarily a good way to model a desktop application, having this in mind makes it easy to decide what should go where.
 
 For example, consider this Cucumber step:
 
@@ -26,10 +26,9 @@ With page objects, this could become:
 
 ```ruby
   Given /I have successfully logged in/ do
-    login_page = site.login_page
-    login_page.open
-
+    login_page = site.login_page.open
     user_page = login_page.login_as "Mom", "s3cr3t"
+    
     user_page.should be_logged_in
   end
 ```
@@ -62,6 +61,7 @@ An implementation of this could be:
 
     def open
       @browser.goto URL
+      self
     end
 
     def login_as(user, pass)
@@ -158,4 +158,8 @@ in your page objects; instead ask them about their state, and assert on the resu
   end
 ```
 
-TODO: Links to articles about page objects.
+See also:
+
+* http://www.pragprog.com/magazines/2010-08/page-objects-in-python
+* http://blog.m.artins.net/acceptance-tests-with-jbehave-selenium-page-objects/
+* http://www.slideshare.net/dantebriones/using-the-page-object-pattern
