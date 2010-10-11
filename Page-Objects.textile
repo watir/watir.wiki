@@ -161,5 +161,7 @@ in your page objects; instead ask them about their state, and assert on the resu
 See also:
 
 * http://www.pragprog.com/magazines/2010-08/page-objects-in-python
+* http://www.peternewhook.com/2010/09/automated-testing-pageobjects-webdriver/
 * http://blog.m.artins.net/acceptance-tests-with-jbehave-selenium-page-objects/
 * http://www.slideshare.net/dantebriones/using-the-page-object-pattern
+* http://www.wakaleo.com/blog/279-selenium-2web-driver-the-land-where-page-objects-are-king
