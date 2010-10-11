@@ -1,37 +1,3 @@
-h2. How do I wait for specific conditions / elements to appear?
-
-An optional require adds helpers to wait for specific conditions / elements:
-
-```ruby
-  require "watir-webdriver/extensions/wait"
-```
-
-This lets you do things like:
-
-```ruby
-browser.button(:id => "send").when_present.click    # default timeout of 30 seconds
-browser.button(:id => "send").when_present(2).click # time out after 2 seconds 
-
-browser.div(:id => "container").when_present { |div| div.button.click }
-browser.div(:id => "foo").present? # returns true if element exists and is visible
-
-browser.div(:id => "loading"  ).wait_while_present
-browser.div(:id => "container").wait_until_present
-
-Watir::Wait.until { ...arbitrary predicate... }
-Watir::Wait.while { ...arbitrary predicate... }
-```
-
-Relevant docs:
-
-* "Watir::Wait":http://jarib.github.com/watir-webdriver/doc/Watir/Wait.html
-* "Watir::Element#present":http://jarib.github.com/watir-webdriver/doc/Watir/Element.html#present%3F-instance_method
-* "Watir::Element#when_present":http://jarib.github.com/watir-webdriver/doc/Watir/Element.html#when_present-instance_method
-* "Watir::Element#wait_while_present":http://jarib.github.com/watir-webdriver/doc/Watir/Element.html#wait_while_present-instance_method
-* "Watir::Element#wait_until_present":http://jarib.github.com/watir-webdriver/doc/Watir/Element.html#wait_until_present-instance_method
-
- These are not (at the moment) available in Watir 1.6, so be aware if you use both libraries side by side. 
-
 h2. Is watir-webdriver fully compatible with Watir 1.X?
 
 No. We try to be as compatible as possible, but some changes are intentional (and documented in "the watir2 branch":http://github.com/jarib/watirspec/tree/watir2 of "watirspec":http://github.com/jarib/watirspec). 
