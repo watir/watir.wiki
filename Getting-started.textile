@@ -1,9 +1,34 @@
-<pre><code>
-require "rubygems"
-require "watir-webdriver"
 
-browser = Watir::Browser.new :firefox
-browser.goto "http://google.com"
-browser.text_field(:name, 'q').set "watir-webdriver"
-browser.button(:name, 'btnG').click
-</code></pre>
+1. Install the gem from [[rubygems.org]]:
+
+```console
+  $ gem install watir-webdriver
+  Building native extensions.  This could take a while...
+  Successfully installed json_pure-1.4.6
+  Successfully installed rubyzip-0.9.4
+  Successfully installed ffi-0.6.3
+  Successfully installed childprocess-0.0.7
+  Successfully installed selenium-webdriver-0.0.29
+  Successfully installed watir-webdriver-0.1.1
+  6 gems installed
+  $ 
+```
+
+2. Save this as @google.rb@:
+
+```ruby
+  require "rubygems"
+  require "watir-webdriver"
+  require "watir-webdriver/extensions/wait"
+
+  browser = Watir::Browser.new :firefox
+  browser.goto "http://google.com"
+  browser.text_field(:name, 'q').set "watir-webdriver"
+  browser.button(:name, 'btnG').click
+```
+
+3. Run it:
+
+```console
+  $ ruby google.rb
+```
