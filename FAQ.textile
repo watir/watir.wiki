@@ -2,11 +2,13 @@ h2. How do I wait for specific conditions / elements to appear?
 
 An optional require adds helpers to wait for specific conditions / elements:
 
-<pre><code>require "watir-webdriver/extensions/wait"</code></pre>
+```ruby
+  require "watir-webdriver/extensions/wait"
+```
 
 This lets you do things like:
 
-<pre><code>
+```ruby
 browser.button(:id => "send").when_present.click    # default timeout of 30 seconds
 browser.button(:id => "send").when_present(2).click # time out after 2 seconds 
 
@@ -18,7 +20,7 @@ browser.div(:id => "container").wait_until_present
 
 Watir::Wait.until { ...arbitrary predicate... }
 Watir::Wait.while { ...arbitrary predicate... }
-</code></pre>
+```
 
 Relevant docs:
 
@@ -48,24 +50,26 @@ This works great for single elements, but can be slow when fetching the full vis
 
 Among Watir users, the following idiom is common:
 
-<pre><code>
-error_checker = lambda { raise "oops" if browser.text =~ /common error messages/ }
-browser.add_checker(error_checker)
-</code></pre>
+```ruby
+  error_checker = lambda { raise "oops" if browser.text =~ /common error messages/ }
+  browser.add_checker(error_checker)
+```
 
 Doing this can lead to a significant increase in runtime for a big test suite. It's better to check specific elements when possible:
 
-<pre><code>
+```ruby
 lambda {
   element = browser.div(:id => "errors")
   raise "oops" if element.exists? && element.text =~ /common error messages/
 }
 browser.add_checker(error_checker)
-</code></pre>
+```
 
 If this isn't possible, and the overhead of using Browser#text is too big, we have an optional require that will use Nokogiri to extract the text.
 
-<pre><code>require "watir-webdriver/extensions/nokogiri"</code></pre>
+```ruby
+  require "watir-webdriver/extensions/nokogiri"
+```
 
 Note that the text returned is not limited to visible elements and that the results may vary from browser to browser.
 
