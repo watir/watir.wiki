@@ -131,7 +131,7 @@ in your page objects; instead ask them about their state, and assert on the resu
 
   class SomePage
     def assert_loaded
-      raise "blah" unless some_element.exists?
+      raise "not loaded" unless some_element.exists?
     end
   end
 
