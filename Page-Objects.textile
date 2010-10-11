@@ -1,6 +1,10 @@
-Page Objects is a design pattern to model the application under test as objects in your code, allowing you to write browsers tests for maximum maintainability and robustness. You create a Page object for each page of your application, and the object has methods that represent the services available on a given page. The Page Object pattern originated in WebDriver, and a great explanation (with examples in Java) can be found [[here|http://code.google.com/p/selenium/wiki/PageObjects]].
+Page Objects is a design pattern to model the application under test as objects in your code, allowing you to write browsers tests for maximum maintainability and robustness. You create a Page object for each page of your application, and the object has methods that represent the services available on a given page. 
 
-You should encapsulate all the implementation details of the system under test (i.e. HTML elements, waiting for the DOM to update etc) in your page objects. Your test code (i.e. RSpec code blocks, Cucumber step definitions) should never access the underlying Browser instance or deal with HTML elements directly. In essence, you should have the mindset that your test code should not need to change if your web app was rewritten as a desktop app - you'll simply need another implementation of the page object layer (although strictly speaking, a set of pages isn't necessarily a good way to model a desktop application).
+The Page Object pattern originated in WebDriver, and a great explanation (with examples in Java) can be found [[here|http://code.google.com/p/selenium/wiki/PageObjects]].
+
+You should encapsulate all the implementation details of the system under test (i.e. HTML elements, waiting for the DOM to update etc) in your page objects. Your test code (i.e. RSpec code blocks, Cucumber step definitions) should never access the underlying Browser instance or deal with HTML elements directly. 
+
+In essence, you should have the mindset that your test code should not need to change if your web app was rewritten as a desktop app - you would simply need another implementation of the page object layer (although strictly speaking, a set of pages isn't necessarily a good way to model a desktop application).
 
 For example, consider this Cucumber step:
 
