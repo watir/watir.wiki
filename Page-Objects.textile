@@ -6,31 +6,29 @@ You create a Page object for each page of your application, and the object has m
 
 In essence, you should have the mindset that your test code should not need to change if your web app was rewritten as a desktop app - you would simply need another implementation of the page object layer. Although strictly speaking a set of pages isn't necessarily a good way to model a desktop application, having this in mind makes it easy to decide what should go where.
 
-For example, consider this Cucumber step:
+For example, consider this script:
 
 ```ruby
-  Given /I have successfully logged in/ do
-    browser.goto "http://.../login"
+  browser = Watir::Browser.new
+  browser.goto "http://.../login"
 
-    browser.text_field(:name => "user").set "Mom"
-    browser.text_field(:name => "pass").set "s3cr3t"
-    browser.button(:id => "login").click
+  browser.text_field(:name => "user").set "Mom"
+  browser.text_field(:name => "pass").set "s3cr3t"
+  browser.button(:id => "login").click
 
-    Watir::Wait.until { browser.title =~ /Your Profile/ }
-    browser.div(:id => "logged-in").should exist
-  end
+  Watir::Wait.until { browser.title =~ /Your Profile/ }
+  browser.div(:id => "logged-in").should exist
 ```
 
 With page objects, this could become:
 
 
 ```ruby
-  Given /I have successfully logged in/ do
-    login_page = site.login_page.open
-    user_page = login_page.login_as "Mom", "s3cr3t"
+  site = Site.new(Watir::Browser.new)
+  login_page = site.login_page.open
+  user_page = login_page.login_as "Mom", "s3cr3t"
     
-    user_page.should be_logged_in
-  end
+  user_page.should be_logged_in
 ```
 
 An implementation of this could be:
@@ -108,9 +106,11 @@ An implementation of this could be:
   end # UserPage
 ```
 
-And your Cucumber env.rb could have:
+This can then be integrated with other tools. For example, using Cucumber you could have this in env.rb:
 
 ```ruby
+require "watir-webdriver"
+require "/path/to/site"
 
 module SiteHelper
   def site
@@ -121,6 +121,18 @@ module SiteHelper
 end
 
 World(SiteHelper)
+```
+
+And this step definitions:
+
+```ruby
+ Given /I have successfully logged in/ do
+  login_page = site.login_page.open
+   user_page = login_page.login_as "Mom", "s3cr3t"
+
+   user_page.should be_logged_in
+ end
+
 ```
 
 
