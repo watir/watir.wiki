@@ -10,7 +10,7 @@ For example, consider this script:
 
 ```ruby
   browser = Watir::Browser.new
-  browser.goto "http://.../login"
+  browser.goto "http://example.com/login"
 
   browser.text_field(:name => "user").set "Mom"
   browser.text_field(:name => "pass").set "s3cr3t"
@@ -56,7 +56,7 @@ An implementation of this could be:
   end # Site
 
   class LoginPage < BrowserContainer
-    URL = "http://.../login"
+    URL = "http://example.com/login"
 
     def open
       @browser.goto URL
