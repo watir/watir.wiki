@@ -1,6 +1,6 @@
 h2. Is watir-webdriver fully compatible with Watir 1.X?
 
-No. We try to be as compatible as possible, but some changes are intentional (and documented in "the watir2 branch":http://github.com/jarib/watirspec/tree/watir2 of "watirspec":http://github.com/jarib/watirspec). 
+No. We try to be as compatible as possible, but some changes are intentional (and documented in "the watir2 branch":http://github.com/jarib/watirspec/tree/watir2 of "watirspec":http://github.com/jarib/watirspec).
 Here's a list of "the major differences":http://github.com/jarib/watir-webdriver/wiki/Comparison-with-Watir-1.X.
 
 If you believe something should be supported that is currently not, you should:
@@ -39,3 +39,12 @@ If this isn't possible, and the overhead of using Browser#text is too big, we ha
 
 Note that the text returned is not limited to visible elements and that the results may vary from browser to browser.
 
+h2. My question isn't answered here!
+
+The "Selenium wiki":http://code.google.com/p/selenium/wiki/RubyBindings provides details on how to configure the underlying driver.
+You can create a new Watir::Browser by passing in the driver instance, i.e.:
+
+```ruby
+  driver = Selenium::WebDriver.for :firefox
+  browser = Watir::Browser.new(driver)
+```
