@@ -41,8 +41,7 @@ Note that the text returned is not limited to visible elements and that the resu
 
 h2. My question isn't answered here!
 
-The "Selenium wiki":http://code.google.com/p/selenium/wiki/RubyBindings provides details on how to configure the underlying driver.
-You can create a new Watir::Browser by passing in the driver instance, i.e.:
+The "Selenium wiki":http://code.google.com/p/selenium/wiki/RubyBindings provides details on how to configure the underlying driver. You can create a new Watir::Browser by passing in the driver instance, i.e.:
 
 ```ruby
   driver = Selenium::WebDriver.for :firefox
