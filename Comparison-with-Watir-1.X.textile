@@ -52,6 +52,7 @@ h2. Deprecated methods
 h2. Limitations
 
 * "No support for attaching to a running browser instance":http://code.google.com/p/selenium/issues/detail?id=18.
+** New "window switching API":https://github.com/jarib/watirspec/blob/watir2/window_switching_spec.rb replaces most .attach() usage
 * Removed ability to manipulate value of @<input type="hidden">@ elements.
 * WebDriver only supports clicking visible elements.
 
