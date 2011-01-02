@@ -96,7 +96,7 @@ An implementation of this could be:
     end
 
     def loaded?
-      @browser.title =~ /Your Profile/
+      @browser.title == "Your Profile"
     end
 
     private
