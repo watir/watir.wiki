@@ -16,7 +16,7 @@ For example, consider this script:
   browser.text_field(:name => "pass").set "s3cr3t"
   browser.button(:id => "login").click
 
-  Watir::Wait.until { browser.title =~ /Your Profile/ }
+  Watir::Wait.until { browser.title == "Your Profile" }
   browser.div(:id => "logged-in").should exist
 ```
 
@@ -173,9 +173,11 @@ in your page objects; instead ask them about their state, and assert on the resu
 
 See also:
 
-* [[http://code.google.com/p/selenium/wiki/PageObjects]]
-* [[http://www.pragprog.com/magazines/2010-08/page-objects-in-python]]
-* [[http://www.peternewhook.com/2010/09/automated-testing-pageobjects-webdriver/]]
-* [[http://blog.m.artins.net/acceptance-tests-with-jbehave-selenium-page-objects/]]
-* [[http://www.slideshare.net/dantebriones/using-the-page-object-pattern]]
-* [[http://www.wakaleo.com/blog/279-selenium-2web-driver-the-land-where-page-objects-are-king]]
+* [[Page Objects on the Selenium Wiki|http://code.google.com/p/selenium/wiki/PageObjects]]
+* cheezyworld's series on UI testing ([[part 1|http://www.cheezyworld.com/2010/11/09/ui-tests-not-brittle/]], [[part 2|http://www.cheezyworld.com/2010/11/13/ui-tests-part-two/]], [[part 3|http://www.cheezyworld.com/2010/11/19/ui-tests-introducing-a-simple-dsl/]])
+* [[Page Objects in Python|http://www.pragprog.com/magazines/2010-08/page-objects-in-python]]
+* [[Automated Testing using Page Objects and WebDriver|http://www.peternewhook.com/2010/09/automated-testing-pageobjects-webdriver/]]
+* [[Acceptance tests with JBehave, Selenium and Page Objects|http://blog.m.artins.net/acceptance-tests-with-jbehave-selenium-page-objects/]]
+* [[Using the Page Object pattern|http://www.slideshare.net/dantebriones/using-the-page-object-pattern]]
+* [[
+Selenium 2/Web Driver - the land where Page Objects are king!|http://www.wakaleo.com/blog/279-selenium-2web-driver-the-land-where-page-objects-are-king]]
