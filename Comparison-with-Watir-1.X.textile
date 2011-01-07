@@ -18,7 +18,7 @@ h2. Locating elements
 * :url is no longer an alias for :href when locating elements - use the actual attribute names instead.
 
 h2. Deprecated methods
-
+* [[Revised Table API|https://gist.github.com/565553]]. 
 * @Container#contains_text()@ removed (use @#text.include?@ or @#text =~@)
 * TextField methods removed:
 ** @TextField#verify_contains@
