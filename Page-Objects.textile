@@ -124,7 +124,7 @@ end
 World(SiteHelper)
 ```
 
-And this step definitions:
+And this step definition:
 
 ```ruby
  Given /I have successfully logged in/ do
