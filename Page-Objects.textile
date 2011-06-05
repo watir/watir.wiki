@@ -1,4 +1,4 @@
-Page Objects is a design pattern to model the application under test as objects in your code. Page Objects eliminate duplication by building an abstraction that allows you to write browsers tests for maximum maintainability and robustness.
+Page Objects is a design pattern to model the application under test as objects in your code. Page Objects eliminate duplication by building an abstraction that allows you to write browser tests for maximum maintainability and robustness.
 
 The Page Object pattern originated in WebDriver, and a great explanation (with examples in Java) can be found [[here|http://code.google.com/p/selenium/wiki/PageObjects]].
 
