@@ -173,8 +173,16 @@ in your page objects; instead ask them about their state, and assert on the resu
 
 See also:
 
-* [[Page Objects on the Selenium Wiki|http://code.google.com/p/selenium/wiki/PageObjects]]
+**Page Object gems that work with Watir-webdriver**
+* [[Cheezy's Page Object gem for Watir-webdriver and Selenium|https://github.com/cheezy/page-object]]
+* [[The rSmart Test-Factory gem for Page & Data objects using Watir-webdriver|https://github.com/rSmart/TestFactory]]
+
+**Blog postings related to Page Objects and Watir-webdriver**
 * cheezyworld's series on UI testing ([[part 1|http://www.cheezyworld.com/2010/11/09/ui-tests-not-brittle/]], [[part 2|http://www.cheezyworld.com/2010/11/13/ui-tests-part-two/]], [[part 3|http://www.cheezyworld.com/2010/11/19/ui-tests-introducing-a-simple-dsl/]], [[part 4|http://www.cheezyworld.com/2010/11/21/ui-tests-default-dat/]], [[part 5|http://www.cheezyworld.com/2010/12/16/ui-tests-putting-it-all-together/]])
+* [[Watermelon blog article on 'roll your own' page objects|http://watirmelon.com/2012/06/04/roll-your-own-page-objects/]]
+
+**Blog postings related to Page Objects and webdriver/Selenium**
+* [[Page Objects on the Selenium Wiki|http://code.google.com/p/selenium/wiki/PageObjects]]
 * [[Page Objects in Python|http://www.pragprog.com/magazines/2010-08/page-objects-in-python]]
 * [[Automated Testing using Page Objects and WebDriver|http://www.peternewhook.com/2010/09/automated-testing-pageobjects-webdriver/]]
 * [[Acceptance tests with JBehave, Selenium and Page Objects|http://blog.m.artins.net/acceptance-tests-with-jbehave-selenium-page-objects/]]
