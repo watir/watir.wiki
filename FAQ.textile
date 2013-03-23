@@ -1,13 +1,13 @@
 h2. Is watir-webdriver fully compatible with Watir 1.X?
 
-No. We try to be as compatible as possible, but some changes are intentional (and documented in "the watir2 branch":http://github.com/jarib/watirspec/tree/watir2 of "watirspec":http://github.com/jarib/watirspec).
+No. We try to be as compatible as possible, but some changes are intentional (and documented in "the watir2 branch":http://github.com/watir/watirspec/tree/watir2 of "watirspec":http://github.com/jarib/watirspec).
 Here's a list of "the major differences":http://github.com/jarib/watir-webdriver/wiki/Comparison-with-Watir-1.X.
 
 If you believe something should be supported that is currently not, you should:
 
 * Check that it's not mentioned on "the comparison page":http://github.com/jarib/watir-webdriver/wiki/Comparison-with-Watir-1.X
-* Check that there is not an "existing issue":http://github.com/jarib/watir-webdriver/issues opened for the problem.
-* Open a new issue in "the tracker":http://github.com/jarib/watir-webdriver/issues.
+* Check that there is not an "existing issue":http://github.com/watir/watir-webdriver/issues opened for the problem.
+* Open a new issue in "the tracker":http://github.com/watir/watir-webdriver/issues.
 
 h2. Browser#text is sometimes slow
 
