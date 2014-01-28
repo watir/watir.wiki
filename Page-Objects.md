@@ -6,7 +6,9 @@ You create a Page object for each page of your application, which has methods th
 
 In essence, you should have the mindset that your test code should not need to change if your web app was rewritten as a desktop app - you would simply need another implementation of the page object layer. Although strictly speaking a set of pages isn't necessarily a good way to model a desktop application, having this in mind makes it easy to decide what should go where.
 
-For example, consider this script:
+The examples below assumes you are familiar with [RSpec](http://rspec.info/) way of doing test assertions.
+
+Consider this script:
 
 ```ruby
   browser = Watir::Browser.new
