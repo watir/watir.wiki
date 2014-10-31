@@ -189,5 +189,4 @@ See also:
 * [[Automated Testing using Page Objects and WebDriver|http://www.peternewhook.com/2010/09/automated-testing-pageobjects-webdriver/]]
 * [[Acceptance tests with JBehave, Selenium and Page Objects|http://blog.m.artins.net/acceptance-tests-with-jbehave-selenium-page-objects/]]
 * [[Using the Page Object pattern|http://www.slideshare.net/dantebriones/using-the-page-object-pattern]]
-* [[
-Selenium 2/Web Driver - the land where Page Objects are king!|http://www.wakaleo.com/blog/selenium-2-web-driver-the-land-where-page-objects-are-king]]
+* [[Selenium 2/Web Driver - the land where Page Objects are king!|http://www.wakaleo.com/blog/selenium-2-web-driver-the-land-where-page-objects-are-king]]
