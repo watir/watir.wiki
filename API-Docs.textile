@@ -1,3 +1,1 @@
-Full API docs are available "here":http://watir.github.com/watir/doc/.
-
-The "Watir::Browser class":http://watir.github.com/watir/doc/Watir/Browser.html is the entrance point to the whole API, start there.
+Full API docs are available "here":http://www.rubydoc.info/gems/watir
