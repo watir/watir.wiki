@@ -1,3 +1,6 @@
+This wiki is outdated, please visit "our website":http://watir.github.io/docs/home for the latest documentation.
+
+
 h2. Is watir-webdriver fully compatible with Watir 1.X?
 
 No. We try to be as compatible as possible, but some changes are intentional (and documented in "the watir2 branch":http://github.com/watir/watirspec/tree/watir2 of "watirspec":http://github.com/jarib/watirspec).
