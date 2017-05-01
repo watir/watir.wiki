@@ -1,3 +1,5 @@
+This wiki is outdated, please visit "our website":http://watir.github.io/docs/home for the latest documentation.
+
 * [[Željko Filipin - Watir on WebDriver|http://zeljkofilipin.com/2010/01/12/watir-on-webdriver/]]
 * [[Alister Scott explains the relationship between Watir, Selenium and WebDriver|http://watirmelon.com/2010/04/10/watir-selenium-webdriver/]]
 * [[Watir-WebDriver: A detailed introduction|http://watirmelon.com/2010/12/14/watir-webdriver-a-detailed-introduction/]]
