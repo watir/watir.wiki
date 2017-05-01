@@ -1,3 +1,5 @@
+Note: This wiki is outdated, please visit "our website":http://watir.github.io/docs/home for the latest documentation.
+
 watir-webdriver aims to provide a blocking API when possible. The asynchronous nature of browsers makes it sometimes impossible for the tool to know when you (as the author) consider the page to be "loaded". To avoid brittle tests in these cases, you should explicitly wait for elements to appear before trying to interact with them. Polling the DOM for the state you want is highly preferable to adding sleep() calls that need constant adjustment.
 
 Encapsulating waiting for elements is a lot less painful if you use [[Page Objects]].
