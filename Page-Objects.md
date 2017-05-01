@@ -1,3 +1,5 @@
+This wiki is outdated, please visit "our website":http://watir.github.io/docs/home for the latest documentation.
+
 Page Objects is a design pattern to model the application under test as objects in your code. Page Objects eliminate duplication by building an abstraction that allows you to write browser tests for maximum maintainability and robustness.
 
 The Page Object pattern originated in WebDriver, and a great explanation (with examples in Java) can be found [[here|http://code.google.com/p/selenium/wiki/PageObjects]].
